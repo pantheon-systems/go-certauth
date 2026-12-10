@@ -34,12 +34,6 @@ func NewTLSConfig(level TLSConfigLevel) *tls.Config {
 	c := &tls.Config{}
 
 	switch level {
-	case TLSConfigIntermediate:
-		// Only use curves which have assembly implementations
-		c.CurvePreferences = []tls.CurveID{
-			tls.CurveP256,
-			tls.X25519,
-		}
 	case TLSConfigModern:
 		// Modern compat sets TLS_1.2 minimum version and a set of ciphers that support PFS
 		c.MinVersion = tls.VersionTLS12
